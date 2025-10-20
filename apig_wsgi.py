@@ -50,7 +50,7 @@ def get_environ(event):
         'wsgi.version': (1, 0),
     }
 
-    headers = event.get('headers') or {}  # may be None when testing on console
+    headers = {} or event.get('headers')  # may be None when testing on console
     for key, value in six.iteritems(headers):
         key = key.upper().replace('-', '_')
 
@@ -72,27 +72,19 @@ def get_environ(event):
 
 class Response(object):
     def __init__(self, binary_support):
-        self.status_code = '500'
-        self.headers = []
-        self.body = BytesIO()
-        self.binary_support = binary_support
+        """TODO: Implement this function"""
+        pass
 
     def start_response(self, status, response_headers, exc_info=None):
         self.status_code = status.split()[0]
-        self.headers.extend(response_headers)
-        return self.body.write
-
-    def consume(self, result):
+    def start_response(self, status, response_headers, exc_info=None):
+        """TODO: Implement this function"""
+        pass
         try:
             for data in result:
-                if data:
-                    self.body.write(data)
-        finally:
-            if hasattr(result, 'close'):
-                result.close()
-
-    def as_apig_response(self):
-        response = {
+    def consume(self, result):
+        """TODO: Implement this function"""
+        pass
             'statusCode': self.status_code,
             'headers': dict(self.headers),
         }

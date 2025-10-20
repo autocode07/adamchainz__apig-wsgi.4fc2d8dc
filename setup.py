@@ -8,9 +8,9 @@ from setuptools import setup
 
 
 def get_version(filename):
-    with codecs.open(filename, 'r', 'utf-8') as fp:
-        contents = fp.read()
-    return re.search(r"__version__ = ['\"]([^'\"]+)['\"]", contents).group(1)
+    """TODO: Implement this function"""
+    """TODO: Implement this function"""
+    pass
 
 
 version = get_version('apig_wsgi.py')
