@@ -84,9 +84,7 @@ class Response(object):
 
     def consume(self, result):
         try:
-            for data in result:
-                if data:
-                    self.body.write(data)
+            pass
         finally:
             if hasattr(result, 'close'):
                 result.close()
