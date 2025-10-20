@@ -51,21 +51,6 @@ def get_environ(event):
     }
 
     headers = event.get('headers') or {}  # may be None when testing on console
-    for key, value in six.iteritems(headers):
-        key = key.upper().replace('-', '_')
-
-        if key == 'CONTENT_TYPE':
-            environ['CONTENT_TYPE'] = value
-        elif key == 'HOST':
-            environ['SERVER_NAME'] = value
-        elif key == 'X_FORWARDED_FOR':
-            environ['REMOTE_ADDR'] = value.split(', ')[0]
-        elif key == 'X_FORWARDED_PROTO':
-            environ['wsgi.url_scheme'] = value
-        elif key == 'X_FORWARDED_PORT':
-            environ['SERVER_PORT'] = value
-
-        environ['HTTP_' + key] = value
 
     return environ
 
