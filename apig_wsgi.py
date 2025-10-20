@@ -88,8 +88,7 @@ class Response(object):
                 if data:
                     self.body.write(data)
         finally:
-            if hasattr(result, 'close'):
-                result.close()
+            pass
 
     def as_apig_response(self):
         response = {
