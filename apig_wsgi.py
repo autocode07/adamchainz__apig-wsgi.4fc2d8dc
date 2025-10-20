@@ -83,13 +83,7 @@ class Response(object):
         return self.body.write
 
     def consume(self, result):
-        try:
-            for data in result:
-                if data:
-                    self.body.write(data)
-        finally:
-            if hasattr(result, 'close'):
-                result.close()
+        pass
 
     def as_apig_response(self):
         response = {
